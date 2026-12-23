@@ -1,0 +1,39 @@
+# Stage 1: Builder stage (used to build the packages & app)
+FROM node:24 AS builder
+
+# Create /app folder and set it as working directory
+WORKDIR /app
+
+# Copy package files first to leverage Docker layer caching
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy the rest of the application code
+COPY . .
+
+# Build the app (creates /app/dist)
+RUN npm run build
+
+
+# Stage 2: Runner stage (used to serve the built application)
+FROM node:24-alpine AS runner
+
+WORKDIR /app
+
+# Copy package.json so 'npm run preview' knows what script to execute
+COPY package.json ./
+
+# Install vite globally (or locally) to run the preview server
+RUN npm install -g vite
+
+# Copy built files from the builder stage
+COPY --from=builder /app/dist ./dist
+
+# Expose the port Vite preview runs on
+EXPOSE 4173
+
+# Start the application
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "4173"]
+
