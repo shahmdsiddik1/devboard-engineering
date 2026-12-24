@@ -29,3 +29,4 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/devboard-frontend:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/devboard-frontend:${{ github.sha }}
+
