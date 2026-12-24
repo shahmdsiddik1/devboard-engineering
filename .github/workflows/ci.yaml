@@ -27,7 +27,5 @@ jobs:
           context: .
           push: true
           tags: |
-            shahmdsiddik1/devboard-frontend:latest
-            shahmdsiddik1/devboard-frontend:${{ github.sha }}
-
-
+            YOUR_DOCKER_ID/devboard-frontend:latest
+            YOUR_DOCKER_ID/devboard-frontend:${{ github.sha }}
