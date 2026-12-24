@@ -22,5 +22,5 @@ USER app
 # The preview server listens on this port (document it for tooling/humans)
 EXPOSE 4173
 
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "4173"]
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "4173"] 
 
